@@ -49,12 +49,17 @@ export default function (data) {
 
     let resTasks = http.post(hostname+"/folders/"+folderId+"/create", JSON.stringify(body), params);
 
+    let getTask = http.get(hostname+"/folders/"+JSON.parse(resTasks.body).id, params);
 
     let removeTasks = http.del(hostname+"/folders/"+JSON.parse(resTasks.body).id+"/delete", null, params);
 
 
 //Print positive respone
-    console.log(`GET status response status: ${resTasks.status}`);
+    console.log(`POST status response status: ${resTasks.status}`);
+    console.log("*************************************");
+    console.log(`GET status response status: ${getTask.status}`);
+    console.log("*************************************");
+    console.log(`DELETE status response status: ${removeTasks.status}`);
     console.log("*************************************");
 
     if (resTasks.status !== 200) {
