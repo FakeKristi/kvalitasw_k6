@@ -45,9 +45,12 @@ export default function (data) {
         "name": new Date().getTime().toLocaleString()
     };
 
-    let folderId = 746;
+    let folderId = 16;
 
     let resTasks = http.post(hostname+"/folders/"+folderId+"/create", JSON.stringify(body), params);
+
+
+    let removeTasks = http.del(hostname+"/folders/"+JSON.parse(resTasks.body).id+"/delete", null, params);
 
 
 //Print positive respone
